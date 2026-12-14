@@ -5,6 +5,12 @@ slug: one-buildpack-ten-jvm-vendors
 author: anthonydahanne
 ---
 
+# Update: since December 13th 2026, `jvm-vendors` is live, without the `-dev` suffix
+
+Since [jvm-vendors 1.2.0](https://github.com/paketo-buildpacks/jvm-vendors/releases/tag/v1.2.0), the buildpacks are published under their regular image names: `paketobuildpacks/jvm-vendors`, `paketobuildpacks/bellsoft-liberica`, `paketobuildpacks/adoptium`, and so on. Wherever this post says `paketobuildpacks/jvm-vendors-dev`, use `paketobuildpacks/jvm-vendors`. The `-dev` images stopped at 1.1.0 and get no more updates.
+
+The rest of this post is as it was published in September 2026.
+
 Paketo ships ten JVM vendor buildpacks: Adoptium, Alibaba Dragonwell, Amazon Corretto, Azul Zulu, BellSoft Liberica, Eclipse OpenJ9, GraalVM, Microsoft OpenJDK, Oracle and SAP Machine. Until now, that meant ten repositories, ten release trains, and for the user a `--buildpack` flag every time they wanted anything other than the default (Bellsoft Liberica).
 
 [`paketo-buildpacks/jvm-vendors`](https://github.com/paketo-buildpacks/jvm-vendors) replaces the ten repositories with one, and adds a `BP_JVM_VENDOR` environment variable so you can pick your vendor without touching the buildpack order.
