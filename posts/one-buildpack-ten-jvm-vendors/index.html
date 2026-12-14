@@ -41,7 +41,10 @@
         <date>Saturday, Sep 26, 2026</date>
         
         <article>
-          <p>Paketo ships ten JVM vendor buildpacks: Adoptium, Alibaba Dragonwell, Amazon Corretto, Azul Zulu, BellSoft Liberica, Eclipse OpenJ9, GraalVM, Microsoft OpenJDK, Oracle and SAP Machine. Until now, that meant ten repositories, ten release trains, and for the user a <code>--buildpack</code> flag every time they wanted anything other than the default (Bellsoft Liberica).</p>
+          <h1 id="update-since-december-13th-2026-jvm-vendors-is-live-without-the--dev-suffix">Update: since December 13th 2026, <code>jvm-vendors</code> is live, without the <code>-dev</code> suffix</h1>
+<p>Since <a href="https://github.com/paketo-buildpacks/jvm-vendors/releases/tag/v1.2.0">jvm-vendors 1.2.0</a>, the buildpacks are published under their regular image names: <code>paketobuildpacks/jvm-vendors</code>, <code>paketobuildpacks/bellsoft-liberica</code>, <code>paketobuildpacks/adoptium</code>, and so on. Wherever this post says <code>paketobuildpacks/jvm-vendors-dev</code>, use <code>paketobuildpacks/jvm-vendors</code>. The <code>-dev</code> images stopped at 1.1.0 and get no more updates.</p>
+<p>The rest of this post is as it was published in September 2026.</p>
+<p>Paketo ships ten JVM vendor buildpacks: Adoptium, Alibaba Dragonwell, Amazon Corretto, Azul Zulu, BellSoft Liberica, Eclipse OpenJ9, GraalVM, Microsoft OpenJDK, Oracle and SAP Machine. Until now, that meant ten repositories, ten release trains, and for the user a <code>--buildpack</code> flag every time they wanted anything other than the default (Bellsoft Liberica).</p>
 <p><a href="https://github.com/paketo-buildpacks/jvm-vendors"><code>paketo-buildpacks/jvm-vendors</code></a> replaces the ten repositories with one, and adds a <code>BP_JVM_VENDOR</code> environment variable so you can pick your vendor without touching the buildpack order.</p>
 <p>It is available today as a preview, under <code>-dev</code> image names. Read on for what changes, and what to watch out for.</p>
 <h2 id="picking-a-vendor-today">Picking a vendor today</h2>
