@@ -40,6 +40,30 @@
       
         <article>
   <div>
+    <h2><a href="/posts/nodejs-26-on-paketo-buildpacks/">Node.js 26 as the Default Node.js Version on Paketo Buildpacks</a></h2>
+    <p>On 28 October 2026, <strong>Node.js 26</strong> moved to <strong>Active Long Term Support (LTS)</strong>. The Node.js project publishes those dates on its <a href="https://nodejs.org/en/about/previous-releases">release schedule</a>.</p>
+<p>Node.js 26 is now the default runtime for the <a href="https://github.com/paketo-buildpacks/nodejs">Paketo Node.js buildpacks</a> Unless you pin another version, the build installs Node.js 26 and the application image runs on Node.js 26.</p>
+<p>To use an older Node.js version, pin it in one of the following places:</p>
+<ul>
+<li><code>engines.node</code> in <code>package.json</code></li>
+<li>a <code>.nvmrc</code> or <code>.node-version</code> file at the application root</li>
+<li>the <code>BP_NODE_VERSION</code> environment variable at build time, for example <code>--env BP_NODE_VERSION=&quot;24.*.*&quot;</code></li>
+</ul>
+<h2 id="process-and-effort">Process and effort</h2>
+<p>Setting Node.js 26 as the default required testing it across all Node.js buildpacks. That work showed that official Linux binaries need <code>libatomic</code> at runtime from Node.js 25 onward. Paketo added <code>libatomic</code> to the Ubuntu builder base images. See the Node.js notes on <a href="https://github.com/nodejs/node/blob/v26.x/BUILDING.md#official-binary-platforms-and-toolchains">official binary platforms and toolchains</a>.</p>
+    
+      <a href="/posts/nodejs-26-on-paketo-buildpacks/">…</a>
+    
+    <div class="metadata">
+      <section class="author"><img src="/images/authors/pacostas.jpg" /><name>Costas Papastathis</name></section>
+      <span class="date">Monday, Dec 14, 2026</span>
+    </div>
+  </div>
+</article>
+
+      
+        <article>
+  <div>
     <h2><a href="/posts/spring-cloud-bindings-changes/">Spring Cloud Bindings Changes</a></h2>
     <p>A quick announcement for our Spring Boot users. Historically, the Spring Boot buildpack has installed the <a href="https://github.com/spring-cloud/spring-cloud-bindings">Spring Cloud Bindings</a> JAR on behalf of users. This is a helpful library for automatically loading Kubernetes Service Bindings and registering them for autoconfiguration in your Spring Boot applications.</p>
 <p>Unfortunately, this project is no longer supported as of Spring Boot 4.2.0. The buildpack installing the library causes applications to crash at runtime with the following message:</p>

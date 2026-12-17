@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+  <head>
+      <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Node.js 26 as the Default Node.js Version on Paketo Buildpacks | Paketo Buildpacks | Blog</title>
+<link rel="shortcut icon" type="image/png" href="/favicon.ico" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="content-language" content="en-us" />
+
+<meta property='og:site_name' content="Paketo Buildpacks | Blog">
+<meta property='og:title' content="Node.js 26 as the Default Node.js Version on Paketo Buildpacks">
+<meta property='og:url' content="https://blog.paketo.io/posts/nodejs-26-on-paketo-buildpacks/">
+<meta property='og:image' content='/images/logo512.png'/>
+<meta name="twitter:title" content="Paketo Buildpacks | Blog" />
+<meta name="twitter:url" content="https://blog.paketo.io/posts/nodejs-26-on-paketo-buildpacks/" />
+<meta name="twitter:card" content="" />
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJMQZ5RDFG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TJMQZ5RDFG');
+</script><link rel="stylesheet" href="/scss/main.min.css">
+
+  </head>
+  <body>
+    <div class="post">
+      <header>
+        <a href="/">
+          <img class="logo" src="/images/logo512.png" />
+          <h1>Paketo Buildpacks | Blog</h1>
+        </a>
+      </header>
+      <section>
+        <h1>Node.js 26 as the Default Node.js Version on Paketo Buildpacks</h1>
+        <section class="author"><img src="/images/authors/pacostas.jpg" /><name>Costas Papastathis</name></section>
+        <date>Monday, Dec 14, 2026</date>
+        
+        <article>
+          <p>On 28 October 2026, <strong>Node.js 26</strong> moved to <strong>Active Long Term Support (LTS)</strong>. The Node.js project publishes those dates on its <a href="https://nodejs.org/en/about/previous-releases">release schedule</a>.</p>
+<p>Node.js 26 is now the default runtime for the <a href="https://github.com/paketo-buildpacks/nodejs">Paketo Node.js buildpacks</a> Unless you pin another version, the build installs Node.js 26 and the application image runs on Node.js 26.</p>
+<p>To use an older Node.js version, pin it in one of the following places:</p>
+<ul>
+<li><code>engines.node</code> in <code>package.json</code></li>
+<li>a <code>.nvmrc</code> or <code>.node-version</code> file at the application root</li>
+<li>the <code>BP_NODE_VERSION</code> environment variable at build time, for example <code>--env BP_NODE_VERSION=&quot;24.*.*&quot;</code></li>
+</ul>
+<h2 id="process-and-effort">Process and effort</h2>
+<p>Setting Node.js 26 as the default required testing it across all Node.js buildpacks. That work showed that official Linux binaries need <code>libatomic</code> at runtime from Node.js 25 onward. Paketo added <code>libatomic</code> to the Ubuntu builder base images. See the Node.js notes on <a href="https://github.com/nodejs/node/blob/v26.x/BUILDING.md#official-binary-platforms-and-toolchains">official binary platforms and toolchains</a>.</p>
+<h2 id="builders">Builders</h2>
+<p>Node.js 26 is the default on the maintained Paketo builders.</p>
+<p>You can build on <strong>Ubuntu</strong></p>
+<ul>
+<li><a href="https://github.com/paketo-buildpacks/ubuntu-resolute-builder"><code>paketobuildpacks/ubuntu-resolute-builder</code></a></li>
+<li><a href="https://github.com/paketo-buildpacks/ubuntu-noble-builder"><code>paketobuildpacks/ubuntu-noble-builder</code></a></li>
+<li><a href="https://github.com/paketo-buildpacks/builder-jammy-base"><code>paketobuildpacks/builder-jammy-base</code></a></li>
+</ul>
+<p>or <strong>Red Hat Universal Base Image (UBI)</strong></p>
+<ul>
+<li><a href="https://github.com/paketo-buildpacks/ubi-10-builder"><code>docker.io/paketobuildpacks/ubi-10-builder</code></a></li>
+<li><a href="https://github.com/paketo-buildpacks/ubi-9-builder"><code>docker.io/paketobuildpacks/ubi-9-builder</code></a></li>
+<li><a href="https://github.com/paketo-buildpacks/builder-ubi8-base"><code>docker.io/paketobuildpacks/builder-ubi8-base</code></a></li>
+</ul>
+<h2 id="try-a-sample-application">Try a sample application</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><a href="https://buildpacks.io/docs/for-platform-operators/how-to/integrate-ci/pack/#install">Pack CLI</a></li>
+<li><a href="https://docs.docker.com/engine/install/">Docker</a> or <a href="https://podman.io/docs/installation">Podman</a>. <em>If you use Podman, follow the <a href="https://buildpacks.io/docs/for-app-developers/how-to/special-cases/build-on-podman/">build-on-Podman instructions</a>.</em></li>
+</ul>
+<ol>
+<li>Clone the Paketo samples repository if you do not already have a Node.js application:</li>
+</ol>
+<pre tabindex="0"><code>git clone https://github.com/paketo-buildpacks/samples
+</code></pre><ol start="2">
+<li>Build the application:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>pack build nodejs-app <span style="color:#b62;font-weight:bold">\
+</span></span></span><span style="display:flex;"><span>    --path samples/nodejs/npm <span style="color:#b62;font-weight:bold">\
+</span></span></span><span style="display:flex;"><span>    --builder paketobuildpacks/ubuntu-noble-builder
+</span></span></code></pre></div><ol start="3">
+<li>Confirm the new Node.js version appears on the logs</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Selected Node Engine version (using ): 26.15.0
+</span></span></code></pre></div><ol start="4">
+<li>Run the image:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker run -d --rm --name nodejs-app-container -p 8080:8080 nodejs-app
+</span></span></code></pre></div><ol start="5">
+<li>Confirm the application is up and running</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>curl http://localhost:8080
+</span></span></code></pre></div><ol start="6">
+<li>Stop the container:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker stop nodejs-app-container
+</span></span></code></pre></div><p>To learn on how to reduce the final app image size, see the <a href="https://blog.paketo.io/posts/containerizing-nodejs-apps/">Containerizing and Optimizing Node.js Applications with Paketo Buildpacks</a>.</p>
+<h2 id="contributing">Contributing</h2>
+<p>If you would like to <strong>contribute to</strong> the Node.js Buildpacks or the Paketo implementation of Cloud Native Computing Foundation (CNCF) buildpacks in general, feel free to take a look at the community instructions on how to <a href="https://github.com/paketo-buildpacks/community?tab=readme-ov-file#how-to-get-involved">get involved</a> or check out <a href="https://blog.paketo.io/posts/paketo-buildpacks-contributors-wanted/">this blog post on the topic</a>.</p>
+<p>Happy building!</p>
+
+        </article>
+      </section>
+      <footer class="post">
+        <a class="x-share-button" href="https://x.com/intent/tweet?text=Paketo%20Buildpacks%20%7c%20Blog%20%7c%20Node.js%2026%20as%20the%20Default%20Node.js%20Version%20on%20Paketo%20Buildpacks&amp;url=https://blog.paketo.io/posts/nodejs-26-on-paketo-buildpacks/" target="_blank" rel="noopener noreferrer">
+  <img src="/images/social/x.png" alt="Share on X" />
+</a>
+
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://blog.paketo.io/posts/nodejs-26-on-paketo-buildpacks/" target="_blank" rel="noopener noreferrer">
+  <img src="/images/social/linkedin.png" />
+</a>
+
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://blog.paketo.io/posts/nodejs-26-on-paketo-buildpacks/" target="_blank" rel="noopener noreferrer">
+  <img src="/images/social/facebook.png" />
+</a>
+
+      </footer>
+    </div>
+  </body>
+</html>

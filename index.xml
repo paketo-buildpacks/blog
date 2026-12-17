@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Fri, 20 Nov 2026 17:20:53 -0600</lastBuildDate>
+			<lastBuildDate>Mon, 14 Dec 2026 17:00:01 +0100</lastBuildDate>
 		
 			<atom:link href="https://blog.paketo.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Node.js 26 as the Default Node.js Version on Paketo Buildpacks</title>
+				<link>https://blog.paketo.io/posts/nodejs-26-on-paketo-buildpacks/</link>
+				<pubDate>Mon, 14 Dec 2026 17:00:01 +0100</pubDate>
+				<guid>https://blog.paketo.io/posts/nodejs-26-on-paketo-buildpacks/</guid>
+				<description>&lt;p&gt;On 28 October 2026, &lt;strong&gt;Node.js 26&lt;/strong&gt; moved to &lt;strong&gt;Active Long Term Support (LTS)&lt;/strong&gt;. The Node.js project publishes those dates on its &lt;a href=&#34;https://nodejs.org/en/about/previous-releases&#34;&gt;release schedule&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Node.js 26 is now the default runtime for the &lt;a href=&#34;https://github.com/paketo-buildpacks/nodejs&#34;&gt;Paketo Node.js buildpacks&lt;/a&gt; Unless you pin another version, the build installs Node.js 26 and the application image runs on Node.js 26.&lt;/p&gt;&#xA;&lt;p&gt;To use an older Node.js version, pin it in one of the following places:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;engines.node&lt;/code&gt; in &lt;code&gt;package.json&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;a &lt;code&gt;.nvmrc&lt;/code&gt; or &lt;code&gt;.node-version&lt;/code&gt; file at the application root&lt;/li&gt;&#xA;&lt;li&gt;the &lt;code&gt;BP_NODE_VERSION&lt;/code&gt; environment variable at build time, for example &lt;code&gt;--env BP_NODE_VERSION=&amp;quot;24.*.*&amp;quot;&lt;/code&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;process-and-effort&#34;&gt;Process and effort&lt;/h2&gt;&#xA;&lt;p&gt;Setting Node.js 26 as the default required testing it across all Node.js buildpacks. That work showed that official Linux binaries need &lt;code&gt;libatomic&lt;/code&gt; at runtime from Node.js 25 onward. Paketo added &lt;code&gt;libatomic&lt;/code&gt; to the Ubuntu builder base images. See the Node.js notes on &lt;a href=&#34;https://github.com/nodejs/node/blob/v26.x/BUILDING.md#official-binary-platforms-and-toolchains&#34;&gt;official binary platforms and toolchains&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Spring Cloud Bindings Changes</title>
 				<link>https://blog.paketo.io/posts/spring-cloud-bindings-changes/</link>
